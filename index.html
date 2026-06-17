@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>生命程式碼 OS · Divine Life OS</title>
+<style>
+:root{
+  --w:#ffffff;
+  --bg:#f7f9fc;
+  --bg2:#eef1f8;
+  --ink:#0d1624;
+  --ink2:#334268;
+  --ink3:#6b7a99;
+  --gold:#b8860b;
+  --gold-l:#fef9e7;
+  --gold-m:#f6d860;
+  --blue:#1e40af;
+  --blue-l:#dbeafe;
+  --blue-m:#93c5fd;
+  --indigo:#4338ca;
+  --indigo-l:#e0e7ff;
+  --violet:#6d28d9;
+  --violet-l:#ede9fe;
+  --green:#15803d;
+  --green-l:#dcfce7;
+  --rose:#be123c;
+  --rose-l:#ffe4e6;
+  --amber:#b45309;
+  --amber-l:#fef3c7;
+  --teal:#0f766e;
+  --teal-l:#ccfbf1;
+  --border:#e0e7f0;
+  --sh:0 2px 14px rgba(13,22,36,.07);
+  --sh2:0 6px 28px rgba(13,22,36,.12);
+  --r:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Noto Sans TC","Microsoft JhengHei",Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.65}
+button{cursor:pointer;font:inherit}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-i{max-width:1300px;margin:auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,#b8860b,#6d28d9);display:grid;place-items:center;color:#fff;font-size:18px}
+.logo-txt{font-weight:900;font-size:17px;color:var(--indigo);line-height:1.1}
+.logo-sub{font-size:11px;color:var(--ink3);font-weight:600}
+.nav-links{display:flex;gap:3px;flex-wrap:wrap}
+.nl{padding:5px 10px;border-radius:6px;font-size:12px;font-weight:700;color:var(--ink2);border:1px solid transparent;transition:.15s;background:none}
+.nl:hover,.nl.on{background:var(--indigo-l);color:var(--indigo);border-color:#c7d2fe}
+
+/* HERO */
+.hero{background:linear-gradient(135deg,#0a1628 0%,#1e1b4b 45%,#312e81 80%,#4338ca 100%);color:#fff;padding:80px 24px 72px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 40%,rgba(184,134,11,.15) 0%,transparent 60%),radial-gradient(ellipse at 70% 70%,rgba(109,40,217,.2) 0%,transparent 60%);pointer-events:none}
+.hero-eye{display:inline-block;padding:6px 18px;border:1px solid rgba(255,255,255,.25);border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.08em;color:#c4b5fd;margin-bottom:24px}
+.hero h1{font-size:clamp(34px,6vw,70px);font-weight:900;line-height:1.05;letter-spacing:-.02em;margin-bottom:8px}
+.hero h1 .gold{color:#f6d860}
+.hero-en{font-size:clamp(15px,2.2vw,24px);font-weight:300;letter-spacing:.12em;color:#a5b4fc;margin-bottom:26px}
+.hero-sub{max-width:660px;margin:0 auto 12px;font-size:17px;color:#c7d2fe;line-height:1.85}
+.hero-sub-en{max-width:660px;margin:0 auto 36px;font-size:14px;color:#a5b4fc;line-height:1.75;font-style:italic}
+.hero-flow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:36px}
+.hf-step{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);font-size:13px;font-weight:700;color:#e0e7ff}
+.hf-arr{color:#f6d860;font-size:18px;font-weight:900}
+.hero-quote{max-width:560px;margin:0 auto;padding:20px 24px;border-left:3px solid #f6d860;background:rgba(255,255,255,.06);border-radius:0 10px 10px 0;text-align:left}
+.hero-quote p{color:#ddd6fe;font-size:15px;line-height:1.85;font-style:italic}
+.hero-quote .en{color:#a5b4fc;font-size:13px;margin-top:8px;font-style:italic}
+
+/* WRAP */
+.wrap{max-width:1300px;margin:0 auto;padding:0 24px}
+.sec{padding:60px 0 44px}
+.sh{margin-bottom:38px}
+.sh .en-tag{font-size:11px;font-weight:900;letter-spacing:.1em;color:var(--indigo);text-transform:uppercase;margin-bottom:8px}
+.sh h2{font-size:clamp(22px,3.2vw,38px);font-weight:900;color:var(--ink);line-height:1.1;margin-bottom:6px}
+.sh p{color:var(--ink2);font-size:15px;line-height:1.75;max-width:700px}
+.sh .p-en{color:var(--ink3);font-size:13px;line-height:1.7;max-width:700px;font-style:italic;margin-top:4px}
+.divider{height:1px;background:var(--border)}
+
+/* ABILITIES */
+.ab-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.ab-card{padding:18px 14px;border:1px solid var(--border);border-radius:var(--r);background:var(--w);box-shadow:var(--sh);text-align:center}
+.ab-num{font-size:22px;font-weight:900;color:var(--indigo);line-height:1;margin-bottom:6px}
+.ab-zh{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:2px}
+.ab-en{font-size:10px;color:var(--ink3);font-weight:700;letter-spacing:.04em;margin-bottom:8px}
+.ab-desc{font-size:12px;color:var(--ink2);line-height:1.55}
+.ab-desc-en{font-size:11px;color:var(--ink3);font-style:italic;margin-top:4px;line-height:1.45}
+
+/* SYSTEM SELECT */
+.sys-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sys-btn{padding:18px 12px;border:2px solid var(--border);border-radius:var(--r);background:var(--w);text-align:center;font-weight:800;font-size:14px;color:var(--ink2);transition:.15s;box-shadow:var(--sh);cursor:pointer}
+.sys-btn:hover,.sys-btn.sel{border-color:var(--indigo);background:var(--indigo-l);color:var(--indigo)}
+.sys-btn .icon{font-size:24px;display:block;margin-bottom:6px}
+.sys-btn .zh{display:block;font-size:15px;margin-bottom:3px}
+.sys-btn .en{display:block;font-size:10px;font-weight:600;opacity:.7}
+.sys-result{margin-top:24px;padding:24px;border:1px solid var(--border);border-radius:var(--r);background:var(--w);box-shadow:var(--sh2);display:none}
+.sys-result.show{display:block}
+.sys-result h3{font-size:20px;font-weight:900;color:var(--indigo);margin-bottom:4px}
+.sys-result .h3en{font-size:13px;color:var(--violet);font-style:italic;margin-bottom:14px}
+.sys-result .def{font-size:15px;color:var(--ink);line-height:1.8;margin-bottom:6px}
+.sys-result .def-en{font-size:13px;color:var(--ink3);font-style:italic;margin-bottom:14px}
+.sys-result .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.sys-result .tag{padding:5px 12px;border-radius:999px;font-size:12px;font-weight:800;background:var(--indigo-l);color:var(--indigo)}
+.sys-result .action{padding:14px;background:var(--gold-l);border-radius:8px;color:var(--gold);font-size:14px;font-weight:800;border-left:4px solid var(--gold)}
+.sys-result .action-en{font-size:12px;color:var(--amber);font-style:italic;margin-top:5px}
+
+/* MODEL DIAGNOSIS */
+.model-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.mc{padding:24px;border-radius:var(--r);border:1px solid var(--border);box-shadow:var(--sh)}
+.mc.fear{background:linear-gradient(135deg,#fff5f5,#fff);border-color:#fca5a5}
+.mc.trust{background:linear-gradient(135deg,#f0fdf4,#fff);border-color:#86efac}
+.mc-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.mc-icon{font-size:28px}
+.mc-title{font-size:18px;font-weight:900;color:var(--ink);margin-bottom:2px}
+.mc-title-en{font-size:12px;color:var(--ink3);font-style:italic}
+.mc-driver{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:900;margin-bottom:14px}
+.fear .mc-driver{background:var(--rose-l);color:var(--rose)}
+.trust .mc-driver{background:var(--green-l);color:var(--green)}
+.mc-check{display:grid;gap:6px;margin-bottom:14px}
+.mc-row{display:flex;align-items:start;gap:8px;padding:8px;border-radius:8px;font-size:13px;color:var(--ink2);line-height:1.5}
+.fear .mc-row{background:#fff5f5}
+.trust .mc-row{background:#f0fdf4}
+.mc-row .en{font-size:11px;color:var(--ink3);font-style:italic;margin-top:2px}
+.mc-wisdom{margin-top:12px;padding:14px;border-radius:8px;font-size:14px;font-weight:800}
+.fear .mc-wisdom{background:var(--rose-l);color:var(--rose)}
+.trust .mc-wisdom{background:var(--green-l);color:var(--green)}
+.mc-wisdom .en{font-size:12px;font-style:italic;margin-top:4px;font-weight:400}
+
+/* EMOTION SCANNER */
+.emo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.emo-btn{padding:14px;border:2px solid var(--border);border-radius:var(--r);background:var(--w);text-align:center;cursor:pointer;transition:.15s;box-shadow:var(--sh)}
+.emo-btn:hover,.emo-btn.sel{border-color:var(--violet);background:var(--violet-l)}
+.emo-btn .eicon{font-size:22px;display:block;margin-bottom:5px}
+.emo-btn .ezh{font-size:15px;font-weight:800}
+.emo-btn .een{font-size:11px;color:var(--ink3);font-weight:600;margin-top:2px}
+.emo-result{margin-top:22px;display:none}
+.emo-result.show{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.er-card{padding:18px;border:1px solid var(--border);border-radius:var(--r);background:var(--w);box-shadow:var(--sh)}
+.er-label{font-size:11px;font-weight:900;letter-spacing:.07em;color:var(--ink3);margin-bottom:8px}
+.er-zh{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:3px}
+.er-en{font-size:13px;color:var(--violet);font-style:italic;margin-bottom:10px}
+.er-body{font-size:13px;color:var(--ink2);line-height:1.65}
+.er-body-en{font-size:11px;color:var(--ink3);font-style:italic;margin-top:4px;line-height:1.55}
+
+/* BELIEF SCANNER */
+.belief-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.belief-btn{padding:14px 16px;border:2px solid var(--border);border-radius:var(--r);background:var(--w);text-align:left;cursor:pointer;transition:.15s;box-shadow:var(--sh)}
+.belief-btn:hover,.belief-btn.sel{border-color:var(--rose);background:var(--rose-l)}
+.belief-btn .bz{font-size:15px;font-weight:800;color:var(--ink)}
+.belief-btn .be{font-size:12px;color:var(--ink3);font-style:italic;margin-top:3px}
+.belief-result{margin-top:22px;padding:24px;border:1px solid var(--border);border-radius:var(--r);background:var(--w);box-shadow:var(--sh2);display:none}
+.belief-result.show{display:block}
+.virus-box{padding:16px;background:var(--rose-l);border-radius:10px;border-left:4px solid var(--rose);margin-bottom:16px}
+.virus-title{font-size:12px;font-weight:900;letter-spacing:.07em;color:var(--rose);margin-bottom:6px}
+.virus-name{font-size:22px;font-weight:900;color:var(--rose);font-family:monospace;margin-bottom:4px}
+.virus-en{font-size:13px;color:#9f1239;font-style:italic;margin-bottom:12px}
+.virus-effects{display:flex;flex-wrap:wrap;gap:6px}
+.ve{padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800;background:var(--rose);color:#fff}
+.update-box{padding:16px;background:var(--green-l);border-radius:10px;border-left:4px solid var(--green)}
+.update-title{font-size:12px;font-weight:900;letter-spacing:.07em;color:var(--green);margin-bottom:6px}
+.update-new{font-size:20px;font-weight:900;color:var(--green);margin-bottom:4px}
+.update-en{font-size:13px;color:#14532d;font-style:italic;margin-bottom:10px}
+.update-method{font-size:13px;color:var(--ink2);line-height:1.65}
+.update-method-en{font-size:11px;color:var(--ink3);font-style:italic;margin-top:4px}
+
+/* IDENTITY SYSTEM */
+.id-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.id-btn{padding:14px 10px;border:2px solid var(--border);border-radius:var(--r);background:var(--w);text-align:center;cursor:pointer;transition:.15s;box-shadow:var(--sh)}
+.id-btn:hover,.id-btn.sel{border-color:var(--gold);background:var(--gold-l)}
+.id-btn .idicon{font-size:22px;display:block;margin-bottom:6px}
+.id-btn .idzh{font-size:14px;font-weight:800}
+.id-btn .iden{font-size:10px;color:var(--ink3);font-weight:600;margin-top:2px}
+.id-result{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;display:none}
+.id-result.show{display:grid}
+.idr-card{padding:18px;border:1px solid var(--border);border-radius:var(--r);background:var(--w);box-shadow:var(--sh)}
+.idr-label{font-size:11px;font-weight:900;letter-spacing:.07em;color:var(--ink3);margin-bottom:8px}
+.idr-zh{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:4px}
+.idr-en{font-size:13px;color:var(--gold);font-style:italic;margin-bottom:10px}
+.idr-body{font-size:13px;color:var(--ink2);line-height:1.65}
+.idr-body-en{font-size:11px;color:var(--ink3);font-style:italic;margin-top:4px;line-height:1.55}
+
+/* NAVIGATION FLOW */
+.nav-flow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:28px}
+.nf-step{padding:14px 10px;border:1px solid var(--border);border-radius:var(--r);background:var(--w);text-align:center;cursor:pointer;transition:.15s;box-shadow:var(--sh)}
+.nf-step:hover,.nf-step.sel{border-color:var(--blue);background:var(--blue-l)}
+.nf-num{font-size:11px;font-weight:900;color:var(--ink3);margin-bottom:4px}
+.nf-zh{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:2px}
+.nf-en{font-size:10px;color:var(--ink3);font-style:italic}
+.nf-result{margin-top:0;padding:24px;border:1px solid var(--border);border-radius:var(--r);background:var(--w);box-shadow:var(--sh2);display:none}
+.nf-result.show{display:block}
+
+/* CALIBRATION */
+.cal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cal-btn{padding:12px;border:2px solid var(--border);border-radius:var(--r);background:var(--w);text-align:center;cursor:pointer;transition:.15s;box-shadow:var(--sh);font-weight:800;font-size:14px}
+.cal-btn:hover,.cal-btn.sel{border-color:var(--teal);background:var(--teal-l);color:var(--teal)}
+.cal-btn .cen{font-size:11px;font-weight:600;opacity:.7;display:block;margin-top:2px;font-style:italic}
+.cal-result{margin-top:22px;padding:24px;border:1px solid var(--border);border-radius:var(--r);background:var(--w);box-shadow:var(--sh2);display:none}
+.cal-result.show{display:block}
+.cal-old{padding:14px;background:var(--rose-l);border-radius:8px;margin-bottom:12px}
+.cal-old-title{font-size:11px;font-weight:900;letter-spacing:.07em;color:var(--rose);margin-bottom:6px}
+.cal-old-belief{font-size:17px;font-weight:800;color:var(--rose);margin-bottom:4px}
+.cal-old-en{font-size:13px;color:#9f1239;font-style:italic}
+.cal-new{padding:14px;background:var(--teal-l);border-radius:8px}
+.cal-new-title{font-size:11px;font-weight:900;letter-spacing:.07em;color:var(--teal);margin-bottom:6px}
+.cal-new-belief{font-size:17px;font-weight:800;color:var(--teal);margin-bottom:4px}
+.cal-new-en{font-size:13px;color:#134e4a;font-style:italic;margin-bottom:10px}
+.cal-method{font-size:14px;color:var(--ink2);line-height:1.7}
+.cal-method-en{font-size:12px;color:var(--ink3);font-style:italic;margin-top:4px}
+
+/* MATURITY DASHBOARD */
+.mat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.mat-card{padding:22px;border:1px solid var(--border);border-radius:var(--r);background:var(--w);box-shadow:var(--sh)}
+.mat-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.mat-icon{font-size:24px}
+.mat-title{font-size:16px;font-weight:900;color:var(--ink);margin-bottom:2px}
+.mat-title-en{font-size:11px;color:var(--ink3);font-style:italic}
+.mat-items{display:grid;gap:8px}
+.mat-item{display:flex;align-items:start;gap:10px;padding:10px;border:1px solid var(--border);border-radius:8px;background:var(--bg)}
+.mat-item input[type=checkbox]{width:17px;height:17px;accent-color:var(--green);flex:0 0 auto;margin-top:2px}
+.mat-item-txt .zh{font-size:14px;font-weight:700;color:var(--ink)}
+.mat-item-txt .en{font-size:11px;color:var(--ink3);font-style:italic;margin-top:2px}
+.mat-item-txt .why{font-size:12px;color:var(--ink2);margin-top:4px;line-height:1.55}
+.mat-item-txt .why-en{font-size:11px;color:var(--ink3);font-style:italic;margin-top:2px}
+
+/* MISSION */
+.miss-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.miss-btn{padding:14px 8px;border:2px solid var(--border);border-radius:var(--r);background:var(--w);text-align:center;cursor:pointer;transition:.15s;box-shadow:var(--sh)}
+.miss-btn:hover,.miss-btn.sel{border-color:var(--gold);background:var(--gold-l)}
+.miss-btn .micon{font-size:22px;display:block;margin-bottom:6px}
+.miss-btn .mzh{font-size:14px;font-weight:800}
+.miss-btn .men{font-size:10px;color:var(--ink3);font-weight:600;margin-top:2px}
+.miss-result{margin-top:22px;display:none;grid-template-columns:repeat(4,1fr);gap:12px}
+.miss-result.show{display:grid}
+.miss-r-card{padding:16px;border:1px solid var(--border);border-radius:var(--r);background:var(--w);box-shadow:var(--sh)}
+.miss-r-label{font-size:11px;font-weight:900;letter-spacing:.07em;color:var(--ink3);margin-bottom:6px}
+.miss-r-zh{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:3px}
+.miss-r-en{font-size:12px;color:var(--gold);font-style:italic;margin-bottom:8px}
+.miss-r-body{font-size:13px;color:var(--ink2);line-height:1.6}
+.miss-r-body-en{font-size:11px;color:var(--ink3);font-style:italic;margin-top:4px}
+
+/* ALGO FLOW */
+.algo-flow{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:28px}
+.af-step{padding:14px 8px;border:1px solid var(--border);border-radius:var(--r);background:var(--w);text-align:center;box-shadow:var(--sh)}
+.af-num{font-size:10px;font-weight:900;color:var(--ink3);margin-bottom:4px}
+.af-zh{font-size:14px;font-weight:800;color:var(--ink);margin-bottom:2px}
+.af-en{font-size:10px;color:var(--blue);font-style:italic}
+.af-down{text-align:center;font-size:18px;color:var(--blue);margin:2px 0}
+
+/* FINAL */
+.final{padding:72px 24px;background:linear-gradient(135deg,#0a1628,#1e1b4b,#312e81);color:#fff;text-align:center}
+.final h2{font-size:clamp(22px,4vw,44px);font-weight:900;line-height:1.15;margin-bottom:10px}
+.final .fen{font-size:clamp(13px,1.8vw,20px);color:#a5b4fc;font-style:italic;margin-bottom:28px;font-weight:300;letter-spacing:.05em}
+.final .fq{max-width:640px;margin:0 auto;font-size:16px;color:#c7d2fe;line-height:1.95}
+.final .fq-en{max-width:640px;margin:12px auto 0;font-size:14px;color:#a5b4fc;line-height:1.8;font-style:italic}
+
+@media(max-width:960px){
+  .ab-grid{grid-template-columns:repeat(2,1fr)}
+  .sys-grid{grid-template-columns:repeat(2,1fr)}
+  .emo-grid{grid-template-columns:repeat(2,1fr)}
+  .emo-result.show{grid-template-columns:1fr}
+  .model-compare{grid-template-columns:1fr}
+  .belief-grid{grid-template-columns:1fr}
+  .id-grid{grid-template-columns:repeat(2,1fr)}
+  .id-result.show{grid-template-columns:1fr}
+  .nav-flow{grid-template-columns:repeat(3,1fr)}
+  .cal-grid{grid-template-columns:repeat(2,1fr)}
+  .mat-grid{grid-template-columns:1fr}
+  .miss-grid{grid-template-columns:repeat(2,1fr)}
+  .miss-result.show{grid-template-columns:repeat(2,1fr)}
+  .algo-flow{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:600px){
+  .ab-grid{grid-template-columns:repeat(2,1fr)}
+  .sys-grid{grid-template-columns:repeat(2,1fr)}
+  .id-grid{grid-template-columns:repeat(2,1fr)}
+  .algo-flow{grid-template-columns:repeat(2,1fr)}
+  .miss-result.show{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-i">
+    <div class="logo">
+      <div class="logo-mark">✦</div>
+      <div>
+        <div class="logo-txt">生命程式碼 OS</div>
+        <div class="logo-sub">Divine Life OS</div>
+      </div>
+    </div>
+    <div class="nav-links">
+      <button class="nl" onclick="scrollTo('#systems')">系統選擇</button>
+      <button class="nl" onclick="scrollTo('#model')">模型診斷</button>
+      <button class="nl" onclick="scrollTo('#emotion')">情緒警報</button>
+      <button class="nl" onclick="scrollTo('#belief')">信念掃描</button>
+      <button class="nl" onclick="scrollTo('#identity')">身份重建</button>
+      <button class="nl" onclick="scrollTo('#navigate')">生命導航</button>
+      <button class="nl" onclick="scrollTo('#calibrate')">真理校準</button>
+      <button class="nl" onclick="scrollTo('#maturity')">成熟儀表板</button>
+      <button class="nl" onclick="scrollTo('#mission')">使命系統</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-eye">DIVINE LIFE OS · 生命作業系統升級計畫</div>
+  <h1>生命程式碼 OS<br><span class="gold">Divine Life OS</span></h1>
+  <div class="hero-en">Find Your True Self · Upgrade Your Life Operating System</div>
+  <p class="hero-sub">這不是一個教你成功的APP。<br>這是一個幫助你從「恐懼驅動的人生」，升級成「真理驅動的人生」的生命作業系統。</p>
+  <p class="hero-sub-en">This is not an app that teaches you how to succeed.<br>This is a life operating system that helps you upgrade from a fear-driven life to a truth-driven life.</p>
+  <div class="hero-flow">
+    <span class="hf-step">不知道自己是誰<br><small style="font-weight:400;font-size:11px">Don't Know Who I Am</small></span>
+    <span class="hf-arr">→</span>
+    <span class="hf-step">知道自己是誰<br><small style="font-weight:400;font-size:11px">Discover Who I Am</small></span>
+    <span class="hf-arr">→</span>
+    <span class="hf-step">活出真正的自己<br><small style="font-weight:400;font-size:11px">Live Authentically</small></span>
+    <span class="hf-arr">→</span>
+    <span class="hf-step">獲得自由<br><small style="font-weight:400;font-size:11px">Gain True Freedom</small></span>
+  </div>
+  <div class="hero-quote">
+    <p>恐懼驅動的人生是：用表現來換取價值感。<br>真理驅動的人生是：因為有價值感，所以有表現。<br>這兩種人生的體驗，完全不同。</p>
+    <p class="en">A fear-driven life earns worth through performance.<br>A truth-driven life performs because worth already exists.<br>The experience of these two lives is completely different.</p>
+  </div>
+</section>
+
+<div class="wrap">
+
+<!-- 10 ABILITIES -->
+<section class="sec" id="abilities">
+  <div class="sh">
+    <div class="en-tag">10 CORE ABILITIES · 十大核心能力</div>
+    <h2>這個APP幫你培養的十種能力</h2>
+    <p>這十種能力不是學來的知識，而是透過每天練習，慢慢內化成你的作業系統。</p>
+    <p class="p-en">These ten abilities are not knowledge to be learned — they are internalized gradually through daily practice, becoming your operating system.</p>
+  </div>
+  <div class="ab-grid" id="abGrid"></div>
+</section>
+<div class="divider"></div>
+
+<!-- SYSTEM SELECT -->
+<section class="sec" id="systems">
+  <div class="sh">
+    <div class="en-tag">SYSTEM SELECTION · 系統選擇</div>
+    <h2>今天你想升級哪個系統？</h2>
+    <p>你的生命由8個系統組成。每個系統都有自己的「升級路徑」。選一個你今天最想關注的。</p>
+    <p class="p-en">Your life is composed of 8 systems. Each system has its own upgrade path. Select the one you most want to focus on today.</p>
+  </div>
+  <div class="sys-grid" id="sysGrid"></div>
+  <div class="sys-result" id="sysResult">
+    <h3 id="srTitle"></h3>
+    <div class="h3en" id="srEn"></div>
+    <div class="def" id="srDef"></div>
+    <div class="def-en" id="srDefEn"></div>
+    <div class="tags" id="srTags"></div>
+    <div class="action" id="srAction"></div>
+    <div class="action-en" id="srActionEn"></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- MODEL DIAGNOSIS -->
+<section class="sec" id="model">
+  <div class="sh">
+    <div class="en-tag">MODULE 01 · LIFE MODEL DIAGNOSIS</div>
+    <h2>🔬 生命模型診斷器</h2>
+    <p>你目前的人生是被哪個系統驅動的？恐懼驅動和信任驅動，是兩種完全不同的作業系統，產生完全不同的人生體驗。</p>
+    <p class="p-en">Which system is currently driving your life? Fear-driven and trust-driven are two completely different operating systems, producing completely different life experiences.</p>
+  </div>
+  <div class="model-compare" id="modelCompare"></div>
+</section>
+<div class="divider"></div>
+
+<!-- EMOTION SCANNER -->
+<section class="sec" id="emotion">
+  <div class="sh">
+    <div class="en-tag">MODULE 02 · EMOTION ALARM SYSTEM</div>
+    <h2>🚨 情緒警報器</h2>
+    <p>情緒是警示燈，不是敵人。每一種情緒背後都有一個底層訊號。點選你現在感受到的情緒，APP幫你解讀它的訊息。</p>
+    <p class="p-en">Emotions are warning lights, not enemies. Behind every emotion is an underlying signal. Select the emotion you're currently feeling and the app will decode its message.</p>
+  </div>
+  <div class="emo-grid" id="emoGrid"></div>
+  <div class="emo-result" id="emoResult"></div>
+</section>
+<div class="divider"></div>
+
+<!-- BELIEF SCANNER -->
+<section class="sec" id="belief">
+  <div class="sh">
+    <div class="en-tag">MODULE 03 · LIMITING BELIEF SCANNER</div>
+    <h2>🦠 限制信念掃描器</h2>
+    <p>信念是你的作業系統的底層程式碼。錯誤的信念就像病毒，會讓你的整個系統運作異常。選出你最常出現的那句話，我們幫你找到更新版本。</p>
+    <p class="p-en">Beliefs are the underlying code of your operating system. Wrong beliefs are like viruses — they cause your entire system to malfunction. Select the statement you tell yourself most often, and we'll help you find the updated version.</p>
+  </div>
+  <div class="belief-grid" id="beliefGrid"></div>
+  <div class="belief-result" id="beliefResult">
+    <div class="virus-box">
+      <div class="virus-title">🦠 信念病毒偵測 · BELIEF VIRUS DETECTED</div>
+      <div class="virus-name" id="virusName"></div>
+      <div class="virus-en" id="virusEn"></div>
+      <div style="margin-bottom:8px;font-size:13px;color:#9f1239;font-weight:700">造成的症狀 Symptoms caused:</div>
+      <div class="virus-effects" id="virusEffects"></div>
+    </div>
+    <div class="update-box">
+      <div class="update-title">✅ 系統更新版本 · SYSTEM UPDATE</div>
+      <div class="update-new" id="updateNew"></div>
+      <div class="update-en" id="updateEn"></div>
+      <div class="update-method" id="updateMethod"></div>
+      <div class="update-method-en" id="updateMethodEn"></div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- IDENTITY SYSTEM -->
+<section class="sec" id="identity">
+  <div class="sh">
+    <div class="en-tag">MODULE 04 · IDENTITY REBUILDING SYSTEM</div>
+    <h2>👤 身份重建系統</h2>
+    <p>身份決定信念，信念決定習慣，習慣決定人格，人格決定命運。今天，你要選擇哪個身份？選擇一個，APP為你生成今日行動、今日金句和今日提醒。</p>
+    <p class="p-en">Identity shapes belief, belief shapes habit, habit shapes character, character shapes destiny. Today, which identity do you choose? Pick one and the app generates your daily action, quote, and reminder.</p>
+  </div>
+  <div style="margin-bottom:14px;padding:14px;background:var(--gold-l);border-radius:10px;border-left:4px solid var(--gold)">
+    <div style="font-size:13px;font-weight:800;color:var(--gold);margin-bottom:4px">核心公式 Core Formula</div>
+    <div style="font-size:15px;font-weight:800;color:var(--ink)">身份 Identity → 信念 Belief → 習慣 Habit → 人格 Character</div>
+    <div style="font-size:12px;color:var(--amber);font-style:italic;margin-top:4px">The identity you choose today shapes who you become tomorrow.</div>
+  </div>
+  <div class="id-grid" id="idGrid"></div>
+  <div class="id-result" id="idResult"></div>
+</section>
+<div class="divider"></div>
+
+<!-- LIFE NAVIGATION -->
+<section class="sec" id="navigate">
+  <div class="sh">
+    <div class="en-tag">MODULE 05 · LIFE NAVIGATION SYSTEM</div>
+    <h2>🧭 生命導航系統</h2>
+    <p>生命演算法是一條完整的路徑。當你在任何地方卡住了，先找到你卡在哪一層，才能從那一層開始修正。</p>
+    <p class="p-en">The life algorithm is a complete pathway. When you get stuck anywhere, first identify which layer you're stuck at — then begin correction from that layer.</p>
+  </div>
+  <div class="algo-flow" id="algoFlow"></div>
+  <div style="margin-bottom:20px">
+    <div class="sh" style="margin-bottom:14px"><h2 style="font-size:20px">你現在卡在哪一層？ · Where are you stuck?</h2></div>
+    <div class="nav-flow" id="navFlow"></div>
+  </div>
+  <div class="nf-result" id="nfResult">
+    <h3 id="nfrTitle" style="font-size:20px;font-weight:900;color:var(--blue);margin-bottom:4px"></h3>
+    <div id="nfrEn" style="font-size:13px;color:var(--indigo);font-style:italic;margin-bottom:14px"></div>
+    <div id="nfrBody" style="font-size:15px;color:var(--ink);line-height:1.8;margin-bottom:6px"></div>
+    <div id="nfrBodyEn" style="font-size:13px;color:var(--ink3);font-style:italic;line-height:1.7;margin-bottom:14px"></div>
+    <div id="nfrFix" style="padding:14px;background:var(--blue-l);border-radius:8px;font-size:14px;color:var(--blue);font-weight:700"></div>
+    <div id="nfrFixEn" style="font-size:12px;color:var(--indigo);font-style:italic;margin-top:5px"></div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- TRUTH CALIBRATION -->
+<section class="sec" id="calibrate">
+  <div class="sh">
+    <div class="en-tag">MODULE 06 · TRUTH CALIBRATOR</div>
+    <h2>🎯 真理校準器</h2>
+    <p>真理 = 高品質預測。錯誤 = 低品質預測。每當你的預測失敗，就是真理需要校準的訊號。選一個今天讓你的預測失敗的領域，我們幫你校準。</p>
+    <p class="p-en">Truth = high-quality prediction. Error = low-quality prediction. Every time your prediction fails, it's a signal that truth needs calibration. Select a domain where your prediction failed today, and we'll help calibrate.</p>
+  </div>
+  <div class="cal-grid" id="calGrid"></div>
+  <div class="cal-result" id="calResult">
+    <div class="cal-old">
+      <div class="cal-old-title">❌ 舊預測模型（失效的） · OLD PREDICTION MODEL (Failed)</div>
+      <div class="cal-old-belief" id="calOldBelief"></div>
+      <div class="cal-old-en" id="calOldEn"></div>
+    </div>
+    <div class="cal-new">
+      <div class="cal-new-title">✅ 新校準模型（更新版） · NEW CALIBRATED MODEL (Updated)</div>
+      <div class="cal-new-belief" id="calNewBelief"></div>
+      <div class="cal-new-en" id="calNewEn"></div>
+      <div class="cal-method" id="calMethod"></div>
+      <div class="cal-method-en" id="calMethodEn"></div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<!-- MATURITY DASHBOARD -->
+<section class="sec" id="maturity">
+  <div class="sh">
+    <div class="en-tag">MODULE 07 · MATURITY DASHBOARD</div>
+    <h2>📊 成熟度儀表板</h2>
+    <p>成熟的人生不是沒有問題，而是有能力面對問題。每天打勾，是在告訴你的大腦：我今天選擇了成熟。</p>
+    <p class="p-en">A mature life is not one without problems — it's one with the ability to face them. Checking each item daily tells your brain: today I chose maturity.</p>
+  </div>
+  <div class="mat-grid" id="matGrid"></div>
+</section>
+<div class="divider"></div>
+
+<!-- MISSION SYSTEM -->
+<section class="sec" id="mission">
+  <div class="sh">
+    <div class="en-tag">MODULE 08 · LIFE MISSION SYSTEM</div>
+    <h2>🌟 生命使命系統</h2>
+    <p>你的天賦＋你的熱情＋世界的需要＝你的使命。找到使命，你的人生就有了方向。選一個你最有熱情的領域，APP幫你連結天賦、使命、價值和方向。</p>
+    <p class="p-en">Your gift + your passion + the world's need = your mission. Find your mission and your life has direction. Select the domain you're most passionate about — the app connects your gift, mission, value, and direction.</p>
+  </div>
+  <div class="miss-grid" id="missGrid"></div>
+  <div class="miss-result" id="missResult"></div>
+</section>
+
+</div><!-- end wrap -->
+
+<!-- FINAL -->
+<section class="final">
+  <div class="wrap">
+    <h2>從恐懼驅動<br>升級成真理驅動</h2>
+    <div class="fen">From Fear-Driven to Truth-Driven — The Ultimate Life Upgrade</div>
+    <p class="fq">
+      恐懼驅動的人生：用表現來換取價值感。<br>
+      真理驅動的人生：因為有價值感，所以有表現。<br><br>
+      這兩種人生的體驗，完全不同。<br>
+      你現在選擇哪一種？<br><br>
+      <strong style="color:#f6d860">每天升級你的生命作業系統。</strong>
+    </p>
+    <p class="fq-en">
+      Fear-driven life: earn worth through performance.<br>
+      Truth-driven life: perform because worth already exists.<br><br>
+      The experience of these two lives is completely different.<br>
+      Which do you choose — starting now?<br><br>
+      <em>Upgrade your life operating system, every single day.</em>
+    </p>
+  </div>
+</section>
+
+<script>
+function scrollTo(id){document.querySelector(id)?.scrollIntoView({behavior:'smooth'})}
+
+// ── DATA ─────────────────────────────────
+const ABILITIES=[
+  {num:'①',zh:'身份覺醒力',en:'Identity Awakening',desc:'知道自己是誰，不再需要外部認可才能感到有價值。',descen:'Knowing who you are — no longer needing external approval to feel valuable.'},
+  {num:'②',zh:'信念更新力',en:'Belief Updating',desc:'能辨認和更新那些讓你卡住的限制信念。',descen:'The ability to identify and update the limiting beliefs keeping you stuck.'},
+  {num:'③',zh:'情緒導航力',en:'Emotion Navigation',desc:'把情緒當訊號來讀，而不是被情緒控制。',descen:'Reading emotions as signals rather than being controlled by them.'},
+  {num:'④',zh:'建模力',en:'Modeling',desc:'把問題看成結構，找到可以改變的節點。',descen:'Seeing problems as structures and finding the nodes that can be changed.'},
+  {num:'⑤',zh:'預測力',en:'Prediction',desc:'基於真理做出高品質的預測，減少焦慮。',descen:'Making high-quality predictions based on truth, reducing anxiety.'},
+  {num:'⑥',zh:'決策力',en:'Decision Making',desc:'在不確定中，仍能選出目前最好的行動。',descen:'Choosing the best available action even amid uncertainty.'},
+  {num:'⑦',zh:'修正力',en:'Self-Correction',desc:'發現錯誤能快速修正，不因羞愧而卡住。',descen:'Quickly correcting errors when found, without getting stuck in shame.'},
+  {num:'⑧',zh:'智慧力',en:'Wisdom',desc:'整合所有能力，在複雜情境中做出智慧的選擇。',descen:'Integrating all abilities to make wise choices in complex situations.'},
+  {num:'⑨',zh:'成熟力',en:'Maturity',desc:'能承擔責任、處理衝突、持續成長，不怪罪環境。',descen:'Taking responsibility, handling conflict, continuing to grow — without blaming the environment.'},
+  {num:'⑩',zh:'自由力',en:'Freedom',desc:'從恐懼、控制、比較和討好中解放出來的能力。',descen:'The capacity to be liberated from fear, control, comparison, and people-pleasing.'},
+];
+
+const SYSTEMS=[
+  {icon:'👤',zh:'身份系統',en:'Identity System',def:'你怎麼看待自己，決定了你怎麼對待自己，也決定了你能承受和擁有什麼。身份是你所有系統的根。',defen:'How you see yourself determines how you treat yourself, and what you can bear and possess. Identity is the root of all your systems.',tags:['你是誰 Who You Are','你的價值 Your Worth','你的邊界 Your Boundaries'],action:'今日任務：寫下3個句子，描述你想成為的那個人，以現在式寫：「我是一個⋯⋯」',actionen:'Today\'s task: Write 3 sentences describing the person you want to be, in present tense: "I am someone who..."'},
+  {icon:'🧠',zh:'信念系統',en:'Belief System',def:'你的信念是你人生的作業系統。它決定你看見什麼機會、忽略什麼可能、害怕什麼、追求什麼。大多數的限制來自信念，不來自能力。',defen:'Your beliefs are your life\'s operating system. They determine what opportunities you see, what possibilities you ignore, what you fear, what you pursue. Most limitations come from beliefs, not abilities.',tags:['核心假設 Core Assumptions','限制信念 Limiting Beliefs','支持信念 Empowering Beliefs'],action:'今日任務：找出一個讓你最常卡住的信念，問：這個信念是真的嗎？它從哪裡來的？',actionen:'Today\'s task: Find one belief that most often blocks you. Ask: Is this belief true? Where did it come from?'},
+  {icon:'💛',zh:'情緒系統',en:'Emotion System',def:'情緒是你的內建警報系統，不是敵人。它在告訴你：有什麼需要被注意了。學會讀它，而不是壓制它，是情緒智慧的第一步。',defen:'Emotions are your built-in alarm system, not your enemy. They tell you something needs attention. Learning to read rather than suppress them is the first step of emotional wisdom.',tags:['情緒翻譯 Emotion Translation','底層訊號 Underlying Signal','智慧回應 Wisdom Response'],action:'今日任務：找出今天讓你情緒最大的那一刻，問：這個情緒在告訴我什麼？',actionen:'Today\'s task: Identify the moment today when your emotions were strongest. Ask: What is this emotion telling me?'},
+  {icon:'❤️',zh:'關係系統',en:'Relationship System',def:'你的關係品質，反映了你的內在狀態。恐懼驅動的人在關係裡需要控制；真理驅動的人在關係裡能給予自由。健康的關係從健康的自己開始。',defen:'The quality of your relationships reflects your inner state. Fear-driven people need to control in relationships; truth-driven people can offer freedom. Healthy relationships begin with a healthy self.',tags:['邊界設立 Setting Boundaries','真實連結 Authentic Connection','衝突修復 Conflict Repair'],action:'今日任務：在一段關係裡，選一件你一直沒說清楚的事，今天嘗試說出來。',actionen:'Today\'s task: In one relationship, choose something you haven\'t said clearly, and try to say it today.'},
+  {icon:'💡',zh:'智慧系統',en:'Wisdom System',def:'智慧不是知道很多，而是在不確定中做出對的選擇。智慧來自：覺察→建模→預測→修正的持續循環。智慧者不是不犯錯的人，而是修正最快的人。',defen:'Wisdom is not knowing much — it\'s making right choices amid uncertainty. Wisdom comes from the continuous cycle of: awareness → modeling → prediction → correction. The wise are not those who never err, but those who correct fastest.',tags:['預測校準 Prediction Calibration','快速更新 Fast Updating','整合能力 Integrated Ability'],action:'今日任務：找出這週你做過的一個決定，問：如果重來，我會做什麼不同的選擇？',actionen:'Today\'s task: Identify one decision you made this week. Ask: If I could redo it, what would I choose differently?'},
+  {icon:'🕊️',zh:'自由系統',en:'Freedom System',def:'自由不是想做什麼就做什麼，而是不再被恐懼、比較、控制和討好所綁架。自由的人知道自己是誰，不需要透過外部認可來確認自己的價值。',defen:'Freedom is not doing whatever you want — it\'s no longer being held hostage by fear, comparison, control, and people-pleasing. Free people know who they are and don\'t need external approval to confirm their worth.',tags:['放下控制 Releasing Control','超越比較 Beyond Comparison','真實自我 Authentic Self'],action:'今日任務：找出一件你在做，但動機是「怕別人覺得你不好」的事，問：如果不怕，我會怎麼做？',actionen:'Today\'s task: Find one thing you do whose motivation is "fear of others judging you." Ask: Without fear, what would I do?'},
+  {icon:'🌱',zh:'成熟系統',en:'Maturity System',def:'成熟不是年齡，而是能力。成熟的人能承擔責任而不怪罪、能面對失敗而不崩潰、能接受批評而不防禦、能幫助他人而不求回報。',defen:'Maturity is not age — it\'s ability. Mature people can take responsibility without blame, face failure without collapse, receive criticism without defensiveness, help others without needing recognition.',tags:['責任承擔 Taking Responsibility','失敗處理 Handling Failure','持續成長 Continuous Growth'],action:'今日任務：找出一件你在為自己找藉口的事，今天改為說：「這個結果，我有責任，因為⋯⋯」',actionen:'Today\'s task: Find one thing you\'ve been making excuses about. Today, instead say: "I am responsible for this outcome because..."'},
+  {icon:'🧭',zh:'生命導航系統',en:'Life Navigation System',def:'你的生命需要一個導航系統，讓你在任何情況下都知道：我現在在哪裡？我要去哪裡？下一步是什麼？這個系統幫你整合感知→信念→身份→建模→決策→行動的完整路徑。',defen:'Your life needs a navigation system — one that tells you at any moment: Where am I? Where am I going? What is my next step? This system helps you integrate the complete path from perception → belief → identity → modeling → decision → action.',tags:['當前位置 Current Position','目標方向 Target Direction','下一步 Next Step'],action:'今日任務：用一句話描述你今天在生命路徑上的位置，以及你今天要走的下一步。',actionen:'Today\'s task: In one sentence, describe your position on your life path today — and the one next step you\'ll take today.'},
+];
+
+const EMOTIONS=[
+  {icon:'😰',zh:'焦慮',en:'Anxiety',signal:'安全感不足 · Insufficient safety',signalen:'Your safety system is warning you — a prediction is uncertain.',truth:'焦慮是預測系統在說：「某個未來讓我不確定。」不要消滅焦慮，要找到那個不確定的預測，評估它的真實機率。',truthen:'Anxiety is your prediction system saying: "Something about the future is uncertain." Don\'t eliminate anxiety — find the uncertain prediction and evaluate its actual probability.',action:'找出你在焦慮什麼，把那個「不確定的未來」用一句話寫出來，然後問：這個結果的真實機率是多少？',actionen:'Identify what you\'re anxious about. Write the uncertain future in one sentence, then ask: What is the actual probability of this outcome?'},
+  {icon:'😡',zh:'憤怒',en:'Anger',signal:'界線被侵犯 · Boundary violated',signalen:'A value or boundary of yours has been crossed.',truth:'憤怒是界線系統在說：「這裡有一個界線被侵犯了。」成熟的人不是不生氣，而是知道自己在保護什麼，並且用語言而不是爆發來表達。',truthen:'Anger says: "A boundary has been crossed here." Mature people are not those who don\'t get angry — they know what they\'re protecting and express it in words rather than explosions.',action:'找出你的憤怒在保護什麼，用「我需要⋯⋯因為⋯⋯」把它說出來，而不是用憤怒表達。',actionen:'Find what your anger is protecting. Express it using "I need... because..." rather than through anger.'},
+  {icon:'😢',zh:'悲傷',en:'Sadness',signal:'有失去需要被悼念 · A loss needs to be grieved',signalen:'Something meaningful has been lost and needs to be honored.',truth:'悲傷是失去系統在說：「有一些對我重要的東西不見了。」悲傷需要被允許存在，不是被消滅。被允許的悲傷才能流動，才能帶來療癒。',truthen:'Sadness says: "Something important to me is gone." Sadness needs to be allowed, not eliminated. Grief that is permitted can flow — and flow brings healing.',action:'允許你的悲傷存在15分鐘。問自己：我失去的是什麼？它對我有什麼意義？',actionen:'Allow your sadness to exist for 15 minutes. Ask yourself: What did I lose? What did it mean to me?'},
+  {icon:'😳',zh:'羞愧',en:'Shame',signal:'身份核心受到威脅 · Core identity threatened',signalen:'Something has attacked your sense of who you fundamentally are.',truth:'羞愧說「我很糟糕」，罪疚說「我做了糟糕的事」。羞愧攻擊的是你的存在本身，而不是你的行為。你需要區分這兩件事，才能從羞愧中解脫。',truthen:'Shame says "I am bad"; guilt says "I did something bad." Shame attacks your very existence, not your behavior. You need to distinguish these to break free from shame.',action:'問自己：這個感覺說的是「我這個人很糟糕」還是「我做了一件需要修正的事」？只有後者才需要修正，前者是謊言。',actionen:'Ask yourself: Is this feeling saying "I as a person am bad" or "I did something that needs correcting"? Only the latter needs correction — the former is a lie.'},
+  {icon:'😨',zh:'害怕',en:'Fear',signal:'威脅感應器啟動 · Threat sensor activated',signalen:'Your protection system has detected a potential threat.',truth:'害怕是保護系統在說：「前方可能有危險。」但大腦常常高估威脅的嚴重程度。區分「真實威脅」和「想像威脅」，是恐懼管理的核心。',truthen:'Fear says: "There may be danger ahead." But the brain often overestimates the severity of threats. Distinguishing "real threats" from "imagined threats" is the core of fear management.',action:'把你害怕的事寫下來，然後問：如果最壞的結果發生，真正的後果是什麼？我能應對嗎？',actionen:'Write down what you fear, then ask: If the worst happens, what are the actual consequences? Can I handle them?'},
+  {icon:'😒',zh:'委屈',en:'Feeling Wronged',signal:'期待沒有被看見 · Expectations unseen',signalen:'Your contributions or expectations have gone unacknowledged.',truth:'委屈說「我付出了但沒有被看見」。通常是因為你有隱性期待，但沒有表達清楚。期待需要被說出來，不能等別人猜。',truthen:'Feeling wronged says "I gave but wasn\'t seen." Usually it\'s because you have unspoken expectations you haven\'t clearly expressed. Expectations need to be stated — you can\'t wait for others to guess.',action:'找出你的委屈背後有什麼期待，用「我希望⋯⋯」把它說清楚，然後直接表達給對方。',actionen:'Find the expectation behind your feeling of being wronged. Clearly state it using "I hope...", then express it directly to the other person.'},
+  {icon:'😤',zh:'嫉妒',en:'Envy',signal:'渴望信號 · Desire signal',signalen:'You desire something you believe you cannot have.',truth:'嫉妒說「我渴望那個人有的東西，但我不相信我能得到它」。嫉妒的核心是匱乏信念。它在告訴你你想要什麼，用它來找到你的渴望，而不是批判自己。',truthen:'Envy says "I want what that person has, but I don\'t believe I can have it." The core of envy is a scarcity belief. It\'s showing you what you want — use it to find your desire rather than judge yourself.',action:'問自己：我在嫉妒什麼？這告訴了我我渴望什麼？為什麼我不相信我可以擁有它？',actionen:'Ask yourself: What am I envious of? What does this tell me I desire? Why don\'t I believe I can have it?'},
+  {icon:'😔',zh:'孤單',en:'Loneliness',signal:'連結需求未被滿足 · Connection need unmet',signalen:'Your deep need for genuine connection is currently unmet.',truth:'孤單說「我渴望被真正看見和理解」。孤單不是沒有人，而是在人群中也感覺沒有被真正連結。真實的連結需要你先願意讓別人真正看見你。',truthen:'Loneliness says "I long to be truly seen and understood." Loneliness is not the absence of people — it\'s feeling unconnected even in crowds. Real connection requires you to first allow others to truly see you.',action:'找一個你信任的人，分享一件你通常不會說的真實感受或想法，然後觀察是否感覺更有連結。',actionen:'Find one person you trust and share one honest feeling or thought you usually wouldn\'t say. Then notice whether you feel more connected.'},
+];
+
+const BELIEFS=[
+  {zh:'我不夠好',en:'I am not good enough',virus:'我不夠好.exe',virusen:'"I\'m Not Good Enough" Virus',effects:['焦慮 Anxiety','過度努力 Overworking','討好 People-Pleasing','完美主義 Perfectionism'],newBelief:'我本來就有價值，我的價值不需要被證明。',newBeliefEn:'I have inherent worth. My value does not need to be proven.',method:'每天早上說一遍：「我今天的價值和我的表現無關。」然後找3個不基於成就的自我認可。',methoden:'Every morning say: "My worth today has nothing to do with my performance." Then find 3 forms of self-acknowledgment not based on achievement.'},
+  {zh:'我不值得被愛',en:'I am not worthy of love',virus:'不值得愛.exe',virusen:'"Not Worthy of Love" Virus',effects:['討好行為 People-Pleasing','自我破壞 Self-Sabotage','迴避親密 Avoiding Intimacy','依附焦慮 Attachment Anxiety'],newBelief:'愛不是我要賺來的，我本來就值得被愛。',newBeliefEn:'Love is not something I must earn. I am worthy of love as I am.',method:'找出你最常用什麼方式試圖「賺取」別人的愛，問：如果我不這樣做，我還值得被愛嗎？答案是肯定的。',methoden:'Identify how you most often try to "earn" others\' love. Ask: If I stopped doing this, would I still be worthy of love? The answer is yes.'},
+  {zh:'世界很危險',en:'The world is dangerous',virus:'世界危險.exe',virusen:'"The World Is Dangerous" Virus',effects:['過度警戒 Hypervigilance','控制行為 Controlling Behavior','迴避嘗試 Avoiding Attempts','焦慮 Anxiety'],newBelief:'世界有風險，但也有機會。我有能力面對挑戰。',newBeliefEn:'The world has risks, but also opportunities. I have the capacity to face challenges.',method:'列出3件你害怕但現實上發生機率很低的事，以及3件你曾經克服的挑戰，來平衡你的世界觀。',methoden:'List 3 things you fear but have very low probability, and 3 challenges you\'ve overcome — to balance your worldview.'},
+  {zh:'沒有人會幫我',en:'No one will help me',virus:'孤立無援.exe',virusen:'"No One Will Help" Virus',effects:['過度自立 Over-Independence','不求助 Not Asking for Help','疲憊 Exhaustion','孤立 Isolation'],newBelief:'有人願意幫助我，但我需要開口說出我的需要。',newBeliefEn:'There are people willing to help me, but I need to open my mouth and ask.',method:'今天找一個人說：「我需要幫助」，然後觀察結果。大多數時候結果比你預期的好。',methoden:'Today, find one person and say: "I need help." Then observe the outcome. Most of the time the result is better than you expected.'},
+  {zh:'我一定要成功',en:'I must succeed',virus:'必須成功.exe',virusen:'"Must Succeed" Virus',effects:['害怕失敗 Fear of Failure','逃避嘗試 Avoiding Attempts','身份威脅 Identity Threat','疲憊 Exhaustion'],newBelief:'我可以嘗試和失敗，失敗不會讓我失去價值。',newBeliefEn:'I can try and fail. Failure does not diminish my value.',method:'在你下一個決定前問：如果失敗了，最壞的結果是什麼？這個結果是可以接受的嗎？多數情況下，答案是「可以」。',methoden:'Before your next decision, ask: If I fail, what is the worst outcome? Is this outcome acceptable? In most cases, the answer is yes.'},
+  {zh:'我不能失敗',en:'I cannot fail',virus:'不能失敗.exe',virusen:'"Cannot Fail" Virus',effects:['完美主義 Perfectionism','拖延 Procrastination','不敢嘗試 Fear of Trying','焦慮 Anxiety'],newBelief:'失敗是學習數據，不是我價值的判斷。',newBeliefEn:'Failure is learning data, not a judgment of my worth.',method:'把你最害怕的那個「失敗場景」具體寫出來，然後問：如果這發生了，3個月後我還在嗎？多數情況下，答案是「是的，而且更強大」。',methoden:'Write out your most feared failure scenario in concrete detail. Then ask: Three months later, will I still be here? Most often the answer is: yes, and stronger.'},
+  {zh:'我一定要被喜歡',en:'I must be liked',virus:'必須被喜歡.exe',virusen:'"Must Be Liked" Virus',effects:['討好 People-Pleasing','隱藏自我 Hiding True Self','邊界模糊 Blurred Boundaries','疲憊 Exhaustion'],newBelief:'不是所有人都要喜歡我，我只需要被對的人真正喜歡。',newBeliefEn:'Not everyone needs to like me. I only need to be genuinely liked by the right people.',method:'列出5個你重要的關係，問：我在這些關係裡是真實的自己嗎？還是在扮演一個讓他們喜歡我的角色？',methoden:'List 5 of your important relationships. Ask: Am I my true self in these relationships, or am I playing a role to make them like me?'},
+  {zh:'我沒有價值',en:'I have no value',virus:'沒有價值.exe',virusen:'"I Have No Value" Virus',effects:['自我放棄 Self-Abandonment','負面自我對話 Negative Self-Talk','依賴外部認可 Dependent on Approval','憂鬱 Depression'],newBelief:'我的存在本身就有價值，價值不需要被賺取。',newBeliefEn:'My very existence has value. Worth does not need to be earned.',method:'今天做一件善待自己的事，不是因為你「應得的」，而只是因為你存在。觀察你的感受。',methoden:'Today do one thing to care for yourself — not because you "deserve" it, but simply because you exist. Notice how it feels.'},
+];
+
+const IDENTITIES=[
+  {icon:'💝',zh:'被愛的人',en:'Beloved',action:'今天選擇相信：我現在就被愛，不是等我做到某件事之後才被愛。',actionen:'Today choose to believe: I am loved now, not after I accomplish something.',quote:'我的價值不需要被證明，它已經存在。',quoteen:'My worth does not need to be proven — it already exists.',reminder:'當你想用表現來換取愛的時候，暫停，提醒自己：我不需要證明。',remindeen:'When you want to earn love through performance, pause and remind yourself: I don\'t need to prove anything.'},
+  {icon:'🎨',zh:'創造者',en:'Creator',action:'今天做一件創造性的事，不論大小。不要等到靈感，從做開始。',actionen:'Today do one creative thing, large or small. Don\'t wait for inspiration — start by doing.',quote:'我是為了創造而存在，不是為了執行別人的設計。',quoteen:'I exist to create, not to execute someone else\'s design.',reminder:'每次你說「我沒有創造力」的時候，這是信念，不是事實。',remindeen:'Every time you say "I\'m not creative," that\'s a belief, not a fact.'},
+  {icon:'📚',zh:'學習者',en:'Learner',action:'今天從一個讓你失敗或困惑的事裡，找出一個具體的學習。',actionen:'Today, from one thing that failed or confused you, extract one concrete learning.',quote:'我不需要已經知道答案，我只需要願意繼續學習。',quoteen:'I don\'t need to already know the answer — I only need the willingness to keep learning.',reminder:'「我不會」只是「我還沒學會」的縮寫。',remindeen:'"I can\'t" is just shorthand for "I haven\'t learned yet."'},
+  {icon:'🧩',zh:'建模者',en:'Modeler',action:'今天把一個讓你困擾的問題，從「這是問題」改成「這是一個可以分析的結構」。',actionen:'Today transform one troubling issue from "this is a problem" to "this is an analyzable structure."',quote:'問題不是敵人，問題是我的建模材料。',quoteen:'Problems are not enemies — problems are my modeling material.',reminder:'當你陷入情緒的時候，問：這件事的結構是什麼？',remindeen:'When you\'re caught in emotion, ask: What is the structure of this situation?'},
+  {icon:'🦁',zh:'領導者',en:'Leader',action:'今天在一個你一直等別人決定的地方，主動做一個決定。',actionen:'Today, in one area where you\'ve been waiting for others to decide, proactively make a decision.',quote:'領導不是控制別人，是讓周圍的人因為你的存在而變得更好。',quoteen:'Leadership is not controlling others — it\'s making those around you better by your presence.',reminder:'你不需要頭銜才能領導，你需要的是決定。',remindeen:'You don\'t need a title to lead — you need a decision.'},
+  {icon:'🌿',zh:'醫治者',en:'Healer',action:'今天做一件讓你或某個人感覺被關心的事。',actionen:'Today do one thing that makes you or someone else feel genuinely cared for.',quote:'醫治不是修復別人，是用你的存在帶給他人安全感。',quoteen:'Healing is not fixing others — it\'s bringing safety through your presence.',reminder:'你不需要解決別人的問題，你需要的是在場。',remindeen:'You don\'t need to solve others\' problems — you just need to be present.'},
+  {icon:'🎓',zh:'教師',en:'Teacher',action:'今天把你學到的一件事，用最簡單的方式說給另一個人聽。',actionen:'Today share one thing you\'ve learned in the simplest way possible with one other person.',quote:'教學是最深的學習，因為你在教學中才真正理解你所知道的。',quoteen:'Teaching is the deepest learning — because in teaching you truly understand what you know.',reminder:'你已經知道的比你以為的多，開始分享。',remindeen:'You already know more than you think. Start sharing.'},
+  {icon:'🤝',zh:'合作者',en:'Collaborator',action:'今天在一個你想自己扛的事情上，找一個人合作或尋求幫助。',actionen:'Today, with one thing you\'re trying to carry alone, find someone to collaborate with or ask for help.',quote:'合作不是軟弱，是智慧。最大的事都不是一個人做到的。',quoteen:'Collaboration is not weakness — it\'s wisdom. The greatest things are never done alone.',reminder:'當你想說「我自己來就好」的時候，問：找人合作會更好嗎？',remindeen:'When you want to say "I\'ll just do it myself," ask: Would collaboration make this better?'},
+  {icon:'🌍',zh:'服務者',en:'Servant',action:'今天不求回報地為某個人做一件事，純粹因為你可以。',actionen:'Today do one thing for someone without expecting anything in return — purely because you can.',quote:'服務不是犧牲，是把你的天賦給出去的喜悅。',quoteen:'Service is not sacrifice — it\'s the joy of giving your gifts away.',reminder:'最持久的快樂不來自得到，而來自給予。',remindeen:'The most lasting happiness comes not from getting but from giving.'},
+  {icon:'🌟',zh:'智慧者',en:'Wisdom Holder',action:'今天在一個重大決定之前，先停頓，問：智慧的選擇是什麼？',actionen:'Today, before one important decision, first pause and ask: What is the wise choice?',quote:'智慧不是知道很多，而是在不確定中找到最好的行動。',quoteen:'Wisdom is not knowing much — it\'s finding the best action amid uncertainty.',reminder:'快的決定不一定好，暫停3秒，問問智慧。',remindeen:'Fast decisions aren\'t always good. Pause 3 seconds and ask wisdom.'},
+];
+
+const ALGO_STEPS=[
+  {zh:'感知',en:'Perception'},
+  {zh:'信念',en:'Belief'},
+  {zh:'身份',en:'Identity'},
+  {zh:'人格',en:'Character'},
+  {zh:'建模',en:'Modeling'},
+  {zh:'預測',en:'Prediction'},
+  {zh:'決策',en:'Decision'},
+  {zh:'行動',en:'Action'},
+  {zh:'結果',en:'Results'},
+  {zh:'修正',en:'Correction'},
+  {zh:'更新',en:'Updating'},
+  {zh:'智慧',en:'Wisdom'},
+  {zh:'自由',en:'Freedom'},
+];
+
+const NAV_LAYERS=[
+  {zh:'感知層',en:'Perception Layer',body:'你對發生的事情的解讀本身可能出了問題。你所感知到的，不一定是實際發生的。你的大腦透過你的信念來過濾現實。',bodyen:'Your interpretation of what is happening may itself be the problem. What you perceive is not necessarily what is actually happening. Your brain filters reality through your beliefs.',fix:'今日修正：找出你對這件事的第一個直覺解讀，然後問：還有什麼其他可能的解讀？',fixen:'Today\'s fix: Find your first instinctive interpretation of this situation, then ask: What other interpretations are possible?'},
+  {zh:'信念層',en:'Belief Layer',body:'你的信念系統裡有一個或多個程式，讓你把正常的事情看成威脅，或讓你的選擇範圍比實際的小很多。',bodyen:'Your belief system contains one or more programs that make you see normal things as threats, or that make your range of choices seem much smaller than it actually is.',fix:'今日修正：找出你在這件事上最核心的假設，問：這個假設是事實，還是我的信念？',fixen:'Today\'s fix: Find your core assumption about this situation. Ask: Is this assumption a fact, or is it my belief?'},
+  {zh:'身份層',en:'Identity Layer',body:'你的自我認知和這件事發生了衝突。當「我是誰」受到威脅，你的系統就會啟動保護模式：防禦、逃避、或攻擊。',bodyen:'Your self-perception has collided with this situation. When "who I am" is threatened, your system activates protection mode: defensiveness, avoidance, or attack.',fix:'今日修正：問自己：這件事威脅到的是我的行為，還是我的存在？只有行為需要修正，存在本身沒有錯。',fixen:'Today\'s fix: Ask: Is this situation threatening my behavior or my existence? Only behavior needs correction — your existence itself is not wrong.'},
+  {zh:'人格層',en:'Character Layer',body:'你的習慣性反應模式在這裡自動啟動了。你的人格是由你過去重複的選擇塑造的，它現在正在按照舊程式運行。',bodyen:'Your habitual response patterns have automatically activated here. Your character is shaped by your past repeated choices, and it is now running according to old programming.',fix:'今日修正：找出你在這件事上的「自動反應」是什麼，問：如果我有30秒重新選擇，我會怎麼回應？',fixen:'Today\'s fix: Find your automatic reaction to this situation. Ask: If I had 30 seconds to consciously choose, how would I respond?'},
+  {zh:'建模層',en:'Modeling Layer',body:'你用來理解這個問題的模型本身是不完整的或錯誤的。你可能只看到了問題的一個面向，或者你用的框架不適合這個問題。',bodyen:'The model you\'re using to understand this problem is itself incomplete or incorrect. You may only be seeing one aspect of the problem, or your framework doesn\'t fit this problem.',fix:'今日修正：把這個問題從「描述問題」改成「分析結構」——它的組成部分是什麼？各部分的因果關係是什麼？',fixen:'Today\'s fix: Transform from "describing the problem" to "analyzing the structure" — What are its components? What are the cause-and-effect relationships?'},
+  {zh:'預測層',en:'Prediction Layer',body:'你對未來的預測失準，讓你在不需要的地方焦慮，或在需要準備的地方沒有準備。',bodyen:'Your predictions about the future are off — causing you to be anxious where you don\'t need to be, or unprepared where you should be.',fix:'今日修正：把你的預測具體化，評估每個可能結果的實際機率，而不是用最壞的結果來代表所有可能。',fixen:'Today\'s fix: Make your predictions concrete. Evaluate the actual probability of each possible outcome, rather than treating the worst case as representing all possibilities.'},
+  {zh:'決策層',en:'Decision Layer',body:'你在這裡卡住是因為：選項不夠清楚、決策標準不明確、或者你在迴避做決定。',bodyen:'You\'re stuck here because: options aren\'t clear enough, decision criteria are undefined, or you\'re avoiding making a decision.',fix:'今日修正：列出你現在有的所有選項（至少3個），然後設定你最重要的1個標準，用這個標準來做選擇。',fixen:'Today\'s fix: List all your current options (at least 3), then set your single most important criterion and use it to choose.'},
+  {zh:'行動層',en:'Action Layer',body:'你知道要做什麼，但沒有做。拖延、完美主義、恐懼失敗、等待「正確時機」，這些都是行動層卡住的訊號。',bodyen:'You know what to do but aren\'t doing it. Procrastination, perfectionism, fear of failure, waiting for the "right time" — these are all signals of being stuck at the action layer.',fix:'今日修正：找出你今天能做的最小可行行動，然後先做5分鐘。只要開始，動力就會出現。',fixen:'Today\'s fix: Find the smallest viable action you can take today, then do it for just 5 minutes. Once you start, momentum follows.'},
+  {zh:'修正層',en:'Correction Layer',body:'你採取了行動，但結果不如預期，現在你需要修正。卡住是因為你在用結果評判自己，而不是用結果改善策略。',bodyen:'You took action but the result wasn\'t as expected — now you need to correct. You\'re stuck because you\'re judging yourself by the result rather than using the result to improve your strategy.',fix:'今日修正：把這次的結果看成數據，而不是判決。問：這個數據告訴我，下次哪裡可以做得不同？',fixen:'Today\'s fix: See this result as data, not a verdict. Ask: What does this data tell me about what to do differently next time?'},
+  {zh:'更新層',en:'Updating Layer',body:'你知道需要更新，但你的舊信念、習慣或身份認知正在阻礙更新。更新需要的不是智力，而是謙遜。',bodyen:'You know an update is needed, but your old beliefs, habits, or identity perceptions are blocking it. Updating requires not intelligence but humility.',fix:'今日修正：說出一句話：「我之前認為⋯⋯，但現在我願意更新成⋯⋯」然後讓它成為真的。',fixen:'Today\'s fix: Say one sentence: "I used to believe... but now I\'m willing to update to..." Then let it become true.'},
+];
+
+const CAL_DOMAINS=[
+  {zh:'人際關係',en:'Relationships',old:'「如果我努力對人好，對方就會對我好。」',olden:'"If I am good to people, they will be good to me."',newb:'關係是雙向的，但不是等值交換的。有些人有能力給予，有些人目前沒有，這和你的付出無關。',newben:'Relationships are bidirectional but not equal exchange. Some people have the capacity to give, others currently don\'t — this has nothing to do with what you give.',method:'校準方法：評估你重要的關係，哪些是「能量互補」的，哪些是「單向付出」的。做出相應的期待調整。',methoden:'Calibration method: Evaluate your important relationships. Which are "mutually energizing"? Which are "one-directional"? Adjust your expectations accordingly.'},
+  {zh:'工作事業',en:'Work & Career',old:'「努力工作就會成功。」',olden:'"Working hard will lead to success."',newb:'努力是必要條件，但不是充分條件。方向比努力更重要。做對的事比把事做對更重要。',newben:'Hard work is necessary but not sufficient. Direction matters more than effort. Doing the right thing matters more than doing things right.',method:'校準方法：每週問一次：我現在做的事是最高槓桿的事嗎？還是我在「忙而不要緊」？',methoden:'Calibration method: Ask weekly: Is what I\'m doing now the highest-leverage activity? Or am I "busy but not important"?'},
+  {zh:'金錢財務',en:'Money & Finance',old:'「有錢的人不是好人」或「賺很多錢要很辛苦」。',olden:'"Rich people are not good people" or "Making a lot of money requires suffering."',newb:'金錢是工具，不是道德標準。你對金錢的信念，決定了你和金錢的關係，而不是金錢本身的特性。',newben:'Money is a tool, not a moral standard. Your beliefs about money determine your relationship with it — not money itself.',method:'校準方法：找出你對金錢最根深蒂固的一個信念，追問它的來源：這是誰教你的？這是事實嗎？',methoden:'Calibration method: Find your deepest money belief and trace its origin: Who taught you this? Is it actually true?'},
+  {zh:'健康身體',en:'Health & Body',old:'「身體的問題只是身體的問題。」',olden:'"Physical problems are just physical problems."',newb:'身體是整合系統。情緒壓力、信念、關係、生命意義感，都在影響你的身體狀態。身體問題常常需要整合性的回應。',newben:'The body is an integrated system. Emotional stress, beliefs, relationships, and sense of meaning all affect your physical state. Physical problems often need an integrated response.',method:'校準方法：當身體有症狀，除了看醫生，也問：我的生活裡最近有什麼模式在消耗我？',methoden:'Calibration method: When your body has symptoms, in addition to seeing a doctor, ask: What patterns in my life have been draining me recently?'},
+  {zh:'孩子教育',en:'Parenting & Education',old:'「我要讓孩子按照我的方式成長，那是最好的。」',olden:'"I need my child to grow up my way — that\'s what\'s best."',newb:'孩子是獨立的生命，有自己的設計。你的任務是陪伴和支持他找到自己，而不是把他塑造成你想要的樣子。',newben:'Children are independent lives with their own design. Your task is to accompany and support them in finding themselves — not to shape them into what you want.',method:'校準方法：問自己：我在教育孩子的時候，是在滿足他的需要，還是在消除我的焦慮？',methoden:'Calibration method: Ask yourself: When I\'m parenting, am I meeting my child\'s needs — or relieving my own anxiety?'},
+  {zh:'婚姻關係',en:'Marriage',old:'「找到對的人，婚姻就會幸福。」',olden:'"Find the right person and marriage will be happy."',newb:'婚姻幸不幸福，70%取決於兩個人有沒有持續成長和學習如何愛彼此，而不是最初找到了誰。',newben:'Whether a marriage is happy depends 70% on whether two people continue growing and learning to love each other — not who they initially found.',method:'校準方法：問：我在這段婚姻裡，是在投資關係，還是在等對方改變？',methoden:'Calibration method: Ask: In this marriage, am I investing in the relationship — or waiting for the other person to change?'},
+  {zh:'學習成長',en:'Learning & Growth',old:'「聰明的人不需要努力。」或「我不擅長學習。」',olden:'"Smart people don\'t need to work hard" or "I\'m not good at learning."',newb:'能力是可以培養的，不是固定的。努力本身就是能力的一部分。成長型思維的人知道：現在不會，不代表以後不會。',newben:'Ability can be cultivated — it is not fixed. Effort itself is part of ability. Those with a growth mindset know: not knowing now doesn\'t mean not knowing later.',method:'校準方法：把「我不會這個」改成「我還不會這個，但我可以學」，然後找出第一個學習步驟。',methoden:'Calibration method: Change "I can\'t do this" to "I can\'t do this yet — but I can learn." Then find the first learning step.'},
+  {zh:'信仰生命',en:'Faith & Life Purpose',old:'「成功就是有錢有地位。」',olden:'"Success means having money and status."',newb:'真正的成功是：活出你被造來的目的。這包含你的天賦、你的熱情、和這個世界的需要三者的交匯點。',newben:'True success is living the purpose you were made for. This is the intersection of your gifts, your passion, and the world\'s needs.',method:'校準方法：問：如果金錢和別人的眼光都不是因素，我會把時間和能量放在哪裡？',methoden:'Calibration method: Ask: If money and others\' opinions were not factors, where would I put my time and energy?'},
+];
+
+const MAT_DATA=[
+  {icon:'🌱',title:'責任成熟度',titleen:'Responsibility Maturity',items:[
+    {zh:'今天我承認了一個自己造成的問題，沒有推給別人',en:'Today I acknowledged a problem I caused, without blaming others',why:'把責任推給別人是暫時舒服，長期代價是：你失去了改變的能力。',whyen:'Blaming others is temporarily comfortable; the long-term cost is losing the ability to change.'},
+    {zh:'今天我說了「是我的責任」，而不是找藉口',en:'Today I said "it\'s my responsibility" instead of making excuses',why:'承擔責任不是懲罰自己，而是拿回對人生的主導權。',whyen:'Taking responsibility is not punishing yourself — it\'s reclaiming agency over your life.'},
+    {zh:'今天我主動修復了一個我造成的破壞',en:'Today I proactively repaired damage I caused',why:'修復是責任的最高形式，不只是說對不起，而是採取行動。',whyen:'Repair is the highest form of responsibility — not just saying sorry, but taking action.'},
+  ]},
+  {icon:'🔄',title:'修正成熟度',titleen:'Correction Maturity',items:[
+    {zh:'今天我修正了一個錯誤的判斷或行動',en:'Today I corrected an incorrect judgment or action',why:'修正速度決定成長速度。越快承認和修正，你就越快進步。',whyen:'Correction speed determines growth speed. The faster you acknowledge and correct, the faster you progress.'},
+    {zh:'今天我更新了一個過時的信念或做法',en:'Today I updated an outdated belief or practice',why:'堅持錯誤的代價遠大於更新的代價。謙遜的人才能快速更新。',whyen:'The cost of clinging to error far exceeds the cost of updating. Only the humble can update quickly.'},
+    {zh:'今天我從一個挫折中找到了學習點',en:'Today I found a learning point from a setback',why:'挫折是學習材料，不是判決書。找到學習點，挫折就有了意義。',whyen:'Setbacks are learning material, not verdicts. Find the learning point and the setback gains meaning.'},
+  ]},
+  {icon:'❤️',title:'關係成熟度',titleen:'Relationship Maturity',items:[
+    {zh:'今天我感謝了一個幫助過我的人',en:'Today I expressed gratitude to someone who helped me',why:'感謝是關係的滋養，也是把注意力從缺乏轉移到豐盛的方式。',whyen:'Gratitude nourishes relationships and shifts attention from scarcity to abundance.'},
+    {zh:'今天我幫助了一個人，不求回報',en:'Today I helped someone without expecting anything in return',why:'給予而不要求回報，是從「恐懼驅動」走向「愛驅動」的訓練。',whyen:'Giving without expecting return is practice for moving from fear-driven to love-driven.'},
+    {zh:'今天我在一段關係裡說了真話',en:'Today I told the truth in a relationship',why:'真話比讓對方舒服更重要。真實的關係建立在真話上。',whyen:'Truth matters more than making others comfortable. Authentic relationships are built on truth.'},
+  ]},
+  {icon:'💡',title:'智慧成熟度',titleen:'Wisdom Maturity',items:[
+    {zh:'今天我學到了一個改變我思維的真理',en:'Today I learned one truth that changed how I think',why:'每天學一個真理，一年後你的思維系統會完全不同。',whyen:'Learn one truth each day — in a year your thinking system will be completely transformed.'},
+    {zh:'今天我放下了一個我試圖控制但控制不了的事',en:'Today I released something I was trying to control but couldn\'t',why:'放下控制不是放棄，而是把能量用在真正可以改變的地方。',whyen:'Releasing control is not giving up — it\'s redirecting energy to what can actually change.'},
+    {zh:'今天我做了一個基於真理而不是基於恐懼的決定',en:'Today I made a decision based on truth rather than fear',why:'真理驅動的決定讓你越來越自由；恐懼驅動的決定讓你越來越小。',whyen:'Truth-driven decisions make you increasingly free; fear-driven decisions make you increasingly small.'},
+  ]},
+];
+
+const MISSIONS=[
+  {icon:'📚',zh:'教育',en:'Education',gift:'解釋複雜事物的天賦',giften:'Gift for explaining complex things',mission:'幫助人們學習和成長',missionen:'Helping people learn and grow',value:'知識解放 · Knowledge Liberation',valueen:'Knowledge becomes accessible',direction:'教師、課程設計、內容創作',directionen:'Teacher, curriculum designer, content creator'},
+  {icon:'💊',zh:'健康',en:'Health',gift:'關注身體和生命整合的天賦',giften:'Gift for attending to body and life integration',mission:'幫助人們獲得身心健康',missionen:'Helping people achieve holistic health',value:'生命品質提升 · Quality of Life',valueen:'Quality of life elevated',direction:'健康教練、整合醫學、預防保健',directionen:'Health coach, integrative medicine, preventive care'},
+  {icon:'🏥',zh:'醫療',en:'Healthcare',gift:'面對病痛和危機的冷靜天賦',giften:'Gift for calm in the face of illness and crisis',mission:'幫助人們從疾病中回復',missionen:'Helping people recover from illness',value:'生命守護 · Life Protection',valueen:'Lives protected and restored',direction:'醫療、護理、治療師',directionen:'Medical care, nursing, therapist'},
+  {icon:'💑',zh:'關係',en:'Relationships',gift:'看見和連結人心的天賦',giften:'Gift for seeing and connecting hearts',mission:'幫助人們建立深度連結',missionen:'Helping people build deep connections',value:'孤單終結 · End of Loneliness',valueen:'Loneliness replaced by connection',direction:'輔導、婚姻關係、社群建立',directionen:'Counseling, marriage work, community building'},
+  {icon:'🏢',zh:'企業',en:'Business',gift:'看見機會和建立系統的天賦',giften:'Gift for seeing opportunity and building systems',mission:'創造提供價值的組織',missionen:'Creating organizations that deliver value',value:'經濟動能 · Economic Momentum',valueen:'Economic value created',direction:'創業、管理、組織發展',directionen:'Entrepreneurship, management, organizational development'},
+  {icon:'🤖',zh:'AI科技',en:'AI & Tech',gift:'理解和應用新科技的天賦',giften:'Gift for understanding and applying new technology',mission:'用科技解決人類問題',missionen:'Using technology to solve human problems',value:'效率革命 · Efficiency Revolution',valueen:'Human capability amplified',direction:'AI應用、科技創新、數位轉型',directionen:'AI applications, tech innovation, digital transformation'},
+  {icon:'🎨',zh:'創作',en:'Creative Arts',gift:'把內心世界表達成外在形式的天賦',giften:'Gift for expressing inner worlds in external forms',mission:'用創作喚醒人的情感和思考',missionen:'Using creativity to awaken emotion and thought',value:'靈魂喚醒 · Soul Awakening',valueen:'Souls awakened through beauty',direction:'藝術、音樂、寫作、設計',directionen:'Art, music, writing, design'},
+  {icon:'🌱',zh:'公益',en:'Social Impact',gift:'看見社會問題和推動改變的天賦',giften:'Gift for seeing social problems and driving change',mission:'讓世界對弱勢群體更公平',missionen:'Making the world more just for the vulnerable',value:'社會公義 · Social Justice',valueen:'Justice and equity advanced',direction:'NGO、社會企業、公共政策',directionen:'NGO, social enterprise, public policy'},
+  {icon:'🤗',zh:'陪伴',en:'Companionship',gift:'讓人感覺被看見和不孤單的天賦',giften:'Gift for making people feel seen and not alone',mission:'陪伴人走過困難的時期',missionen:'Walking with people through difficult times',value:'孤單消解 · Solitude Dissolved',valueen:'No one faces darkness alone',direction:'輔導、陪伴者、志工',directionen:'Counseling, companionship, volunteering'},
+  {icon:'✨',zh:'靈性',en:'Spirituality',gift:'連結生命更深意義和引導他人的天賦',giften:'Gift for connecting to deeper meaning and guiding others',mission:'幫助人找到生命的意義和使命',missionen:'Helping people find life\'s meaning and calling',value:'意義降臨 · Meaning Descends',valueen:'Meaning found in darkness',direction:'靈性引導、冥想、生命牧養',directionen:'Spiritual direction, meditation, pastoral care'},
+];
+
+// ── RENDER ─────────────────────────────────
+// Abilities
+const abGrid=document.getElementById('abGrid');
+ABILITIES.forEach(a=>{
+  abGrid.innerHTML+=`<div class="ab-card">
+    <div class="ab-num">${a.num}</div>
+    <div class="ab-zh">${a.zh}</div>
+    <div class="ab-en">${a.en.toUpperCase()}</div>
+    <div class="ab-desc">${a.desc}</div>
+    <div class="ab-desc-en">${a.descen}</div>
+  </div>`;
+});
+
+// Systems
+const sysGrid=document.getElementById('sysGrid');
+SYSTEMS.forEach((s,i)=>{
+  const b=document.createElement('div');
+  b.className='sys-btn';
+  b.innerHTML=`<span class="icon">${s.icon}</span><span class="zh">${s.zh}</span><span class="en">${s.en}</span>`;
+  b.onclick=()=>{
+    document.querySelectorAll('.sys-btn').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');
+    const r=document.getElementById('sysResult');
+    document.getElementById('srTitle').textContent=s.icon+' '+s.zh;
+    document.getElementById('srEn').textContent=s.en;
+    document.getElementById('srDef').textContent=s.def;
+    document.getElementById('srDefEn').textContent=s.defen;
+    document.getElementById('srTags').innerHTML=s.tags.map(t=>`<span class="tag">${t}</span>`).join('');
+    document.getElementById('srAction').textContent='🎯 '+s.action;
+    document.getElementById('srActionEn').textContent=s.actionen;
+    r.classList.add('show');
+    r.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  sysGrid.appendChild(b);
+});
+
+// Model
+const mc=document.getElementById('modelCompare');
+mc.innerHTML=`
+<div class="mc fear">
+  <div class="mc-head"><div class="mc-icon">😰</div><div><div class="mc-title">孤兒模型</div><div class="mc-title-en">Orphan Model · Fear-Driven</div></div></div>
+  <div class="mc-driver">恐懼驅動系統 · Fear-Driven System</div>
+  <div class="mc-check">
+    ${[
+      ['怕失敗，用成功來逃避','Afraid of failure, using success to escape'],
+      ['怕被拒絕，用討好來防禦','Afraid of rejection, using people-pleasing to defend'],
+      ['怕被討厭，隱藏真實的自己','Afraid of being disliked, hiding your true self'],
+      ['想證明自己，需要外部認可','Wanting to prove yourself, needing external approval'],
+      ['容易焦慮，對未來感到威脅','Easily anxious, feeling threatened by the future'],
+      ['容易控制，想掌握所有變數','Tends to control, wanting to manage all variables'],
+      ['害怕失去，緊抓已有的東西','Afraid of losing, clinging to what you have'],
+      ['在關係裡需要對方填補你的空缺','In relationships, needing others to fill your emptiness'],
+    ].map(([z,e])=>`<div class="mc-row"><span>⚠️</span><div>${z}<div class="en">${e}</div></div></div>`).join('')}
+  </div>
+  <div class="mc-wisdom">目前運行：恐懼驅動系統<br>Currently running: Fear-Driven System<br><div class="en">這不是你的問題，這是你過去用來生存的策略。但現在你可以升級了。<br>This is not your fault — it was a survival strategy. But now you can upgrade.</div></div>
+</div>
+<div class="mc trust">
+  <div class="mc-head"><div class="mc-icon">☀️</div><div><div class="mc-title">孩子模型</div><div class="mc-title-en">Beloved Child Model · Trust-Driven</div></div></div>
+  <div class="mc-driver">信任驅動系統 · Trust-Driven System</div>
+  <div class="mc-check">
+    ${[
+      ['信任：我有支持，不是孤立的','Trust: I have support, I am not alone'],
+      ['平安：即使不確定，我也是安全的','Peace: Even in uncertainty, I am safe'],
+      ['豐盛：我所需要的會被提供','Abundance: What I need will be provided'],
+      ['自由：我不需要討好或控制','Freedom: I don\'t need to please or control'],
+      ['價值感：我的存在本身就有價值','Worth: My existence itself has value'],
+      ['被愛感：我在行動之前就被愛','Beloved: I am loved before I do anything'],
+      ['關係中給予自由，而不是控制','In relationships: gives freedom, not control'],
+      ['失敗是學習，不是身份的威脅','Failure is learning, not a threat to identity'],
+    ].map(([z,e])=>`<div class="mc-row"><span>✅</span><div>${z}<div class="en">${e}</div></div></div>`).join('')}
+  </div>
+  <div class="mc-wisdom">目前運行：信任驅動系統<br>Currently running: Trust-Driven System<br><div class="en">這是你升級的目標。每天的選擇，都在把你從孤兒模型帶向孩子模型。<br>This is your upgrade destination. Every daily choice moves you from orphan to beloved.</div></div>
+</div>`;
+
+// Emotion
+const emoGrid=document.getElementById('emoGrid');
+const emoResult=document.getElementById('emoResult');
+EMOTIONS.forEach((e,i)=>{
+  const b=document.createElement('div');
+  b.className='emo-btn';
+  b.innerHTML=`<span class="eicon">${e.icon}</span><div class="ezh">${e.zh}</div><div class="een">${e.en}</div>`;
+  b.onclick=()=>{
+    document.querySelectorAll('.emo-btn').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');
+    emoResult.className='emo-result show';
+    emoResult.innerHTML=`
+      <div class="er-card">
+        <div class="er-label">底層訊號 · UNDERLYING SIGNAL</div>
+        <div class="er-zh">${e.signal}</div>
+        <div class="er-en">${e.signalen}</div>
+        <div class="er-body">這個情緒在告訴你：有什麼需要被注意了。不要壓制它，先讀懂它。</div>
+        <div class="er-body-en">This emotion is telling you: something needs attention. Don\'t suppress it — first learn to read it.</div>
+      </div>
+      <div class="er-card">
+        <div class="er-label">智慧翻譯 · WISDOM TRANSLATION</div>
+        <div class="er-body">${e.truth}</div>
+        <div class="er-body-en">${e.truthen}</div>
+      </div>
+      <div class="er-card">
+        <div class="er-label">今日行動 · TODAY\'S ACTION</div>
+        <div class="er-body">${e.action}</div>
+        <div class="er-body-en">${e.actionen}</div>
+      </div>`;
+    emoResult.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  emoGrid.appendChild(b);
+});
+
+// Beliefs
+const beliefGrid=document.getElementById('beliefGrid');
+const beliefResult=document.getElementById('beliefResult');
+BELIEFS.forEach(b=>{
+  const el=document.createElement('div');
+  el.className='belief-btn';
+  el.innerHTML=`<div class="bz">"${b.zh}"</div><div class="be">"${b.en}"</div>`;
+  el.onclick=()=>{
+    document.querySelectorAll('.belief-btn').forEach(x=>x.classList.remove('sel'));
+    el.classList.add('sel');
+    document.getElementById('virusName').textContent=b.virus;
+    document.getElementById('virusEn').textContent=b.virusen;
+    document.getElementById('virusEffects').innerHTML=b.effects.map(e=>`<span class="ve">${e}</span>`).join('');
+    document.getElementById('updateNew').textContent='"'+b.newBelief+'"';
+    document.getElementById('updateEn').textContent='"'+b.newBeliefEn+'"';
+    document.getElementById('updateMethod').textContent=b.method;
+    document.getElementById('updateMethodEn').textContent=b.methoden;
+    beliefResult.classList.add('show');
+    beliefResult.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  beliefGrid.appendChild(el);
+});
+
+// Identity
+const idGrid=document.getElementById('idGrid');
+const idResult=document.getElementById('idResult');
+IDENTITIES.forEach(id=>{
+  const b=document.createElement('div');
+  b.className='id-btn';
+  b.innerHTML=`<span class="idicon">${id.icon}</span><div class="idzh">${id.zh}</div><div class="iden">${id.en}</div>`;
+  b.onclick=()=>{
+    document.querySelectorAll('.id-btn').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');
+    idResult.className='id-result show';
+    idResult.innerHTML=`
+      <div class="idr-card">
+        <div class="idr-label">今日身份 · TODAY\'S IDENTITY</div>
+        <div class="idr-zh">${id.icon} ${id.zh}</div>
+        <div class="idr-en">${id.en}</div>
+        <div class="idr-body">${id.action}</div>
+        <div class="idr-body-en">${id.actionen}</div>
+      </div>
+      <div class="idr-card">
+        <div class="idr-label">今日金句 · TODAY\'S QUOTE</div>
+        <div class="idr-zh" style="font-size:18px">"${id.quote}"</div>
+        <div class="idr-en">"${id.quoteen}"</div>
+        <div class="idr-body">把這句話設成你今天的手機壁紙或桌布，讓它在一天中不斷提醒你。</div>
+        <div class="idr-body-en">Set this as your phone wallpaper or desktop background today — let it remind you throughout the day.</div>
+      </div>
+      <div class="idr-card">
+        <div class="idr-label">今日提醒 · TODAY\'S REMINDER</div>
+        <div class="idr-body">${id.reminder}</div>
+        <div class="idr-body-en">${id.remindeen}</div>
+        <div style="margin-top:12px;padding:10px;background:var(--gold-l);border-radius:8px;font-size:13px;color:var(--gold);font-weight:700">
+          ✦ 身份宣告 Identity Declaration<br>
+          <span style="font-size:15px;color:var(--ink)">我是${id.zh}。今天我選擇活出這個身份。</span><br>
+          <span style="font-size:12px;color:var(--amber);font-style:italic">I am a ${id.en}. Today I choose to live out this identity.</span>
+        </div>
+      </div>`;
+    idResult.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  idGrid.appendChild(b);
+});
+
+// Algorithm Flow
+const algoFlow=document.getElementById('algoFlow');
+ALGO_STEPS.forEach((s,i)=>{
+  algoFlow.innerHTML+=`<div class="af-step">
+    <div class="af-num">STEP ${i+1}</div>
+    <div class="af-zh">${s.zh}</div>
+    <div class="af-en">${s.en}</div>
+  </div>`;
+});
+
+// Nav Flow
+const navFlow=document.getElementById('navFlow');
+const nfResult=document.getElementById('nfResult');
+NAV_LAYERS.forEach((n,i)=>{
+  const b=document.createElement('div');
+  b.className='nf-step';
+  b.innerHTML=`<div class="nf-num">LAYER ${i+1}</div><div class="nf-zh">${n.zh}</div><div class="nf-en">${n.en}</div>`;
+  b.onclick=()=>{
+    document.querySelectorAll('.nf-step').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');
+    document.getElementById('nfrTitle').textContent=n.zh;
+    document.getElementById('nfrEn').textContent=n.en;
+    document.getElementById('nfrBody').textContent=n.body;
+    document.getElementById('nfrBodyEn').textContent=n.bodyen;
+    document.getElementById('nfrFix').textContent='🔧 '+n.fix;
+    document.getElementById('nfrFixEn').textContent=n.fixen;
+    nfResult.classList.add('show');
+    nfResult.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  navFlow.appendChild(b);
+});
+
+// Calibration
+const calGrid=document.getElementById('calGrid');
+const calResult=document.getElementById('calResult');
+CAL_DOMAINS.forEach((c,i)=>{
+  const b=document.createElement('div');
+  b.className='cal-btn';
+  b.innerHTML=`${c.zh}<span class="cen">${c.en}</span>`;
+  b.onclick=()=>{
+    document.querySelectorAll('.cal-btn').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');
+    document.getElementById('calOldBelief').textContent=c.old;
+    document.getElementById('calOldEn').textContent=c.olden;
+    document.getElementById('calNewBelief').textContent=c.newb;
+    document.getElementById('calNewEn').textContent=c.newben;
+    document.getElementById('calMethod').textContent=c.method;
+    document.getElementById('calMethodEn').textContent=c.methoden;
+    calResult.classList.add('show');
+    calResult.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  calGrid.appendChild(b);
+});
+
+// Maturity
+const matGrid=document.getElementById('matGrid');
+MAT_DATA.forEach((m,gi)=>{
+  let itemsHtml=m.items.map((it,ii)=>`
+    <div class="mat-item">
+      <input type="checkbox" id="mc${gi}${ii}">
+      <div class="mat-item-txt">
+        <label class="zh" for="mc${gi}${ii}">${it.zh}</label>
+        <div class="en">${it.en}</div>
+        <div class="why">${it.why}</div>
+        <div class="why-en">${it.whyen}</div>
+      </div>
+    </div>`).join('');
+  matGrid.innerHTML+=`<div class="mat-card">
+    <div class="mat-head"><div class="mat-icon">${m.icon}</div><div><div class="mat-title">${m.title}</div><div class="mat-title-en">${m.titleen}</div></div></div>
+    <div class="mat-items">${itemsHtml}</div>
+  </div>`;
+});
+
+// Missions
+const missGrid=document.getElementById('missGrid');
+const missResult=document.getElementById('missResult');
+MISSIONS.forEach(m=>{
+  const b=document.createElement('div');
+  b.className='miss-btn';
+  b.innerHTML=`<span class="micon">${m.icon}</span><div class="mzh">${m.zh}</div><div class="men">${m.en}</div>`;
+  b.onclick=()=>{
+    document.querySelectorAll('.miss-btn').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');
+    missResult.className='miss-result show';
+    missResult.innerHTML=`
+      <div class="miss-r-card">
+        <div class="miss-r-label">你的天賦 · YOUR GIFT</div>
+        <div class="miss-r-zh">${m.icon} ${m.zh}</div>
+        <div class="miss-r-en">${m.en}</div>
+        <div class="miss-r-body">${m.gift}</div>
+        <div class="miss-r-body-en">${m.giften}</div>
+      </div>
+      <div class="miss-r-card">
+        <div class="miss-r-label">你的使命 · YOUR MISSION</div>
+        <div class="miss-r-zh">使命</div>
+        <div class="miss-r-en">Mission</div>
+        <div class="miss-r-body">${m.mission}</div>
+        <div class="miss-r-body-en">${m.missionen}</div>
+      </div>
+      <div class="miss-r-card">
+        <div class="miss-r-label">你創造的價值 · VALUE YOU CREATE</div>
+        <div class="miss-r-zh">${m.value}</div>
+        <div class="miss-r-en">${m.valueen}</div>
+        <div class="miss-r-body">當你活出你的天賦和使命，你就在創造這種價值。</div>
+        <div class="miss-r-body-en">When you live your gift and mission, you create this value in the world.</div>
+      </div>
+      <div class="miss-r-card">
+        <div class="miss-r-label">可能的方向 · POSSIBLE DIRECTIONS</div>
+        <div class="miss-r-zh">方向</div>
+        <div class="miss-r-en">Direction</div>
+        <div class="miss-r-body">${m.direction}</div>
+        <div class="miss-r-body-en">${m.directionen}</div>
+      </div>`;
+    missResult.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  missGrid.appendChild(b);
+});
+</script>
+</body>
+</html>
